@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { FcGoogle } from "react-icons/fc";
@@ -8,7 +9,7 @@ import { toast } from "react-toastify";
 import { useForm, useWatch } from "react-hook-form";
 import { Button, Input, PopupModal } from "@/components";
 import { PasswordInput } from "../../../components/PasswordInput";
-import { PasswordValidationRow } from "../../../components/PasswordValidationRow";
+import { PasswordValidationRow } from "../../../constants/PasswordValidationRow";
 
 type FormValues = {
   firstName: string;
@@ -24,6 +25,8 @@ export const SignUpPage = () => {
   const [emailInput, setEmailInput] = useState(submittedEmail);
   const [otp, setOtp] = useState(Array(6).fill(""));
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+const router = useRouter();
+
 
   // OTP handler
   const handleOtpChange = (value: string, index: number) => {
@@ -38,6 +41,17 @@ export const SignUpPage = () => {
     }
   };
   const isOtpComplete = otp.every((digit) => digit !== "");
+
+useEffect(() => {
+  if (isOtpComplete) {
+    const otpCode = otp.join("");
+    console.log("OTP VERIFIED:", otpCode);
+
+    // Navigate to onboarding
+    router.push("/onboarding");
+  }
+}, [isOtpComplete, otp, router]);
+
 
   // React Hook Form
   const {

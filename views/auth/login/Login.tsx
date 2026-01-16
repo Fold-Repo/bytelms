@@ -7,14 +7,15 @@ import { FcGoogle } from "react-icons/fc";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import { Button, Input } from "@/components";
-import { useForm } from "react-hook-form";
-import { PasswordInput } from "../../../components/PasswordInput";
+import { useForm, Controller } from "react-hook-form";
+import { PasswordInput } from "@/components/PasswordInput";
 import { toast } from "react-toastify";
 import { AuthToast } from "@/components/AuthToast";
-import { Controller } from "react-hook-form";
+import { useRouter } from "next/navigation";
 
-
+// --------------------
 // Validation schema
+// --------------------
 const loginSchema = yup.object({
   email: yup
     .string()
@@ -32,8 +33,11 @@ type LoginFormData = {
 };
 
 export const Login = () => {
+  const router = useRouter();
+
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors, isSubmitting, isValid },
     setError,
@@ -44,6 +48,7 @@ export const Login = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
+      // fake validation
       const emailWrong = data.email === "error@test.com";
       const passwordWrong = data.password === "123456";
 
@@ -63,7 +68,6 @@ export const Login = () => {
           />,
           { icon: false }
         );
-
         return;
       }
 
@@ -75,6 +79,11 @@ export const Login = () => {
         />,
         { icon: false }
       );
+
+      // ✅ GO TO ONBOARDING STEP 1
+      setTimeout(() => {
+        router.push("/onboarding");
+      }, 800);
     } catch {
       toast.error(
         <AuthToast
@@ -85,10 +94,6 @@ export const Login = () => {
         { icon: false }
       );
     }
-  };
-
-  const handleGoogleSignIn = () => {
-    toast.info("Redirecting to Google...");
   };
 
   return (
@@ -109,8 +114,8 @@ export const Login = () => {
 
       {/* Google Button */}
       <Button
-        onPress={handleGoogleSignIn}
-        className="w-full mx-auto flex items-center justify-center gap-3 bg-transparent border-2 border-gray-200 py-4 rounded-full font-medium font-sans text-lg"
+        onPress={() => toast.info("Redirecting to Google...")}
+        className="w-full flex items-center justify-center gap-3 bg-transparent border-2 border-gray-200 py-4 rounded-full text-lg"
       >
         <FcGoogle className="w-6 h-6" />
         Continue with Google
@@ -132,16 +137,21 @@ export const Login = () => {
         <Input
           label="Email Address"
           type="email"
-          className="bg-transparent"
           {...register("email")}
           error={errors.email?.message}
         />
 
-        {/* Password */}
-        <PasswordInput
-          label="Password"
-          register={register("password")}
-          error={errors.password?.message}
+        {/* Password — Controller (important) */}
+        <Controller
+          name="password"
+          control={control}
+          render={({ field }) => (
+            <PasswordInput
+              label="Password"
+              error={errors.password?.message}
+              {...field}
+            />
+          )}
         />
 
         <div className="flex justify-end">
@@ -153,7 +163,9 @@ export const Login = () => {
           </Link>
         </div>
 
+        {/* SUBMIT BUTTON */}
         <Button
+      
           type="submit"
           color="warning"
           className="w-full py-6 rounded-full text-lg"
@@ -170,15 +182,6 @@ export const Login = () => {
           </Link>
         </div>
       </form>
-      {/* FOOTER */}
-      <footer className="text-center text-sm font-sans font-normal text-[#BDBDBD] space-y-2 mt-20">
-        <div className="flex justify-center items-center gap-4">
-          <h2>Terms & Condition</h2>
-          <div className="h-5 w-px bg-gray-400"></div>
-          <h2>Privacy Policy</h2>
-        </div>
-        <p>Copyright © 2025 Apple Inc. All rights reserved.</p>
-      </footer>
     </div>
   );
 };
