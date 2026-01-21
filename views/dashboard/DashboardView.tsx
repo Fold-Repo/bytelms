@@ -38,7 +38,7 @@ export const DashboardView = () => {
       "
     >
       {/* ================= LEFT / MAIN ================= */}
-      <section className="flex-1 space-y-6 md:space-y-8">
+      <section className="flex-1 space-y-6 md:space-y-10">
         <ContinueLearning />
         <RecommendedSection />
         <MaterialSection />
