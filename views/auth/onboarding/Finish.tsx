@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Rocket from "@/public/img/auth/pana.png";
+import { useRouter } from "next/navigation";
 
 export const Finish = () => {
+  const router = useRouter(); 
+
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="flex flex-col items-center text-center space-y-6 max-w-md">
@@ -20,34 +23,24 @@ export const Finish = () => {
           </p>
         </div>
 
-        {/* BUTTON CONTAINER */}
-        <div className="flex w-full flex-col items-center justify-center gap-4 pt-6">
-          {/* ACTIVE BUTTON */}
+        {/* BUTTONS */}
+        <div className="flex w-full flex-col gap-4 pt-6">
+
           <button
-            className="
-      w-full
-      rounded-full
-      bg-yellow-400
-      px-8 py-4
-      text-base font-semibold
-      text-black
-      transition hover:bg-yellow-500
-    "
+            onClick={() => router.push("/tests")}
+            className="w-full rounded-full bg-yellow-400 px-8 py-4
+                       text-base font-semibold text-black
+                       transition hover:bg-yellow-500"
           >
             Take your first test
           </button>
 
-          {/* INACTIVE BUTTON */}
+
           <button
-            className="
-      w-full
-      rounded-full
-      border border-gray-300
-      px-8 py-4
-      text-base font-medium
-      text-black
-      transition hover:bg-gray-100
-    "
+            onClick={() => router.push("/dashboard")}
+            className="w-full rounded-full border border-gray-300 px-8 py-4
+                       text-base font-medium text-black
+                       transition hover:bg-gray-100"
           >
             Explore dashboard
           </button>

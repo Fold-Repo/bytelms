@@ -8,7 +8,7 @@ export const WhatYouAreMissing = () => {
       {/* Text Section */}
       <div className="text-center lg:text-left">
         <h1 className="font-black_han text-3xl sm:text-4xl leading-tight">
-          See what you're missing.
+          See what you&apos;re missing.
         </h1>
 
         <p className="font-sans text-base sm:text-lg text-gray-700 mt-4">

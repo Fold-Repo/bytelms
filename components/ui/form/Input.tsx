@@ -49,42 +49,46 @@ const Input: React.FC<InputProps> = ({
   ...props
 }) => {
   const [isFocused, setIsFocused] = useState(false);
-  const [displayValue, setDisplayValue] = useState<string>("");
+  const [displayValue, setDisplayValue] = useState<string>(() =>
+    isCurrency
+      ? value !== undefined && value !== null
+        ? formatCurrency(String(value))
+        : ""
+      : value !== undefined && value !== null
+      ? String(value)
+      : ""
+  );
 
-  // Sync display value
-  useEffect(() => {
-    if (isCurrency) {
-      setDisplayValue(
-        value !== undefined && value !== null
-          ? formatCurrency(String(value))
-          : ""
-      );
-    } else {
-      setDisplayValue(
-        value !== undefined && value !== null ? String(value) : ""
-      );
-    }
-  }, [value, isCurrency]);
+  // If a controlled `value` prop is provided, derive the current display value
+  const currentDisplayValue =
+    value !== undefined
+      ? isCurrency
+        ? formatCurrency(String(value))
+        : String(value)
+      : displayValue;
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let rawValue = e.target.value;
 
     if (isCurrency) {
       rawValue = unformatCurrency(rawValue);
-      setDisplayValue(formatCurrency(rawValue));
+      // Only update internal state when uncontrolled
+      if (value === undefined) setDisplayValue(formatCurrency(rawValue));
+
       onChange?.({
         ...e,
         target: { ...e.target, value: rawValue, name },
       });
     } else {
-      setDisplayValue(rawValue);
+      if (value === undefined) setDisplayValue(rawValue);
       onChange?.(e);
     }
   };
 
   // ✅ SAFE label logic (FIXED)
   const isActive =
-    isFocused || (displayValue !== undefined && displayValue !== "");
+    isFocused ||
+    (currentDisplayValue !== undefined && currentDisplayValue !== "");
 
   return (
     <div
@@ -94,7 +98,7 @@ const Input: React.FC<InputProps> = ({
         {...props}
         id={name}
         name={name}
-        value={displayValue}
+        value={currentDisplayValue}
         onChange={handleChange}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
